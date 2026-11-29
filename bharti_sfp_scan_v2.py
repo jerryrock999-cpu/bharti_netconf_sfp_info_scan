@@ -1,7 +1,6 @@
-#import traceback
 import traceback
 # import pramiko_linux_shell_class
-#import db_class
+# import db_class
 import log_file_class
 import os
 import time
@@ -25,10 +24,10 @@ def linux_shell_olt(olt_ip : str):
         host=olt_ip, port="830", username="admin", password="admin"
     )
     netconf_linux_shell_client.login()
-    output_typeb=netconf_linux_shell_client.send_rpc(frequent_rpc.get_typeb)
     fields_to_get1 = ["name", "serial-num","mfg-name", "model-name","mfg-date","admin-state","oper-state","temperature","supply-voltage"]
     fields_to_get2=["admin-state","oper-state","tx-bias","tx-power-dbm","status"]
     fields_to_get_member=["channel-termination-yang-name-in-olt","service-state"]
+    output_typeb=netconf_linux_shell_client.send_rpc(frequent_rpc.get_typeb)
     # print (output_typeb)
     typeb_members=netconf_linux_shell_client.get_nodes_from_rpc(rpc_reply=output_typeb,node_name="member-channel-termination",fields=fields_to_get_member)
     typeb_dict={}
